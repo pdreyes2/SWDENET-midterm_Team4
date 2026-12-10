@@ -204,10 +204,7 @@ def remove_firewall_rule():
 def main():
 
     while True:
-
-        print "\n================================="
-        print "   SMART CAMPUS NETWORK MANAGER"
-        print "================================="
+        print "SMART CAMPUS NETWORK MANAGER"
         print "[1] Network Monitoring"
         print "[2] Firewall Management"
         print "[3] Automated Port Quarantine"
