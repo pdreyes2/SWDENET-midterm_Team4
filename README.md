@@ -9,7 +9,9 @@ sudo apt-get install git -y
 
 cloning:
 cd ~
+
 git clone https://github.com/pdreyes2/SWDENET-midterm_Team4
+
 cd SWDENET-midterm_Team4
 
 Then start ryu controller with REST API in a terminal:
