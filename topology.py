@@ -7,7 +7,7 @@ from mininet.log import setLogLevel
 from mininet.log import info
 
 Con_IP = '127.0.0.1'
-Con_Port = '6653'
+Con_Port = 6653
 T1 = dict(bw=100, delay='1ms')
 T2 = dict(bw=50, delay='5ms')
 
