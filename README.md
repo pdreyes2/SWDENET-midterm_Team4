@@ -26,6 +26,8 @@ ryu-manager ryu.app.simple_switch_13 ryu.app.ofctl_rest
 
 open a new terminal and run the topology:
 
+cd SWDENET-midterm_Team4
+
 sudo python topology.py
 
 all recommended commands will be supplied by the script once it has finished running
