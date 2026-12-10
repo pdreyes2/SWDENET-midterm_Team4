@@ -5,6 +5,7 @@ import socket
 BASE_URL = "http://127.0.0.1:8080"
 
 
+# GET request to Ryu REST API, turns JSON response into python data
 def get_json(endpoint):
     url = BASE_URL + endpoint
 
@@ -27,7 +28,7 @@ def get_json(endpoint):
 
     return None
 
-
+# POST request containing JSON data to Ryu REST API, this handles network configuration changes
 def post_json(endpoint, payload):
     url = BASE_URL + endpoint
     data = json.dumps(payload)
@@ -57,7 +58,7 @@ def post_json(endpoint, payload):
 
     return False
 
-
+# IP checker
 def valid_ipv4(address):
     try:
         socket.inet_aton(address)
@@ -65,7 +66,7 @@ def valid_ipv4(address):
     except socket.error:
         return False
 
-
+# This retrieves the IDs for the switches and outputs them into the app
 def show_switches():
     print "\n--- CONNECTED SWITCHES ---"
 
@@ -81,7 +82,7 @@ def show_switches():
     for switch in switches:
         print "Switch DPID:", switch
 
-
+# This allows the user to select a switch to be used for monitoring or firewall
 def select_switch():
     switches = get_json("/stats/switches")
 
@@ -101,7 +102,7 @@ def select_switch():
 
     return dpid
 
-
+# This displays the flow entries of a switch
 def show_flows():
     print "\n--- FLOW STATISTICS ---"
 
@@ -117,7 +118,7 @@ def show_flows():
 
     print json.dumps(flows, indent=4)
 
-
+# This displays the traffic from the ports of a switch, received and transmitted packets and bytes
 def show_port_stats():
     print "\n--- PORT STATISTICS ---"
 
@@ -133,7 +134,7 @@ def show_port_stats():
 
     print json.dumps(stats, indent=4)
 
-
+# Submits a drop rule to the selected switch, blocks IPv4 trraffic matching source and destination address input by the user
 def add_firewall_rule():
     print "\n--- ADD FIREWALL RULE ---"
 
@@ -167,7 +168,7 @@ def add_firewall_rule():
     if post_json("/stats/flowentry/add", rule):
         print "Firewall rule submitted."
 
-
+# removes a firewall rule
 def remove_firewall_rule():
     print "\n--- REMOVE FIREWALL RULE ---"
 
@@ -200,7 +201,7 @@ def remove_firewall_rule():
     if post_json("/stats/flowentry/delete_strict", rule):
         print "Firewall rule removal submitted."
 
-
+# Main menu of the app
 def main():
 
     while True:
