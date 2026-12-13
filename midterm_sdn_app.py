@@ -218,7 +218,11 @@ def get_port_traffic(dpid, port_no):
     entries = stats.get(str(int(dpid)), [])
 
     for port in entries:
-        if int(port.get("port_no", -1)) == int(port_no):
+        try:
+            number = int(port.get("port_no", -1))
+        except (ValueError, TypeError):
+            continue
+        if number == int(port_no):
             return int(port.get("rx_bytes", 0))
 
     print "Unable to retrieve port statistics."
@@ -374,8 +378,9 @@ def start_quarantine_monitor():
         return
 
     valid_ports = [
-        int(port.get("port_no", -1))
+        int(port.get("port_no"))
         for port in ports
+        if str(port.get("port_no")).isdigit()
     ]
 
     if port_no not in valid_ports:
